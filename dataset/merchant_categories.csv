@@ -1,0 +1,61 @@
+merchantCategoryCode,merchantCategoryName,merchantCategoryGroupCode,merchantCategoryGroupName
+5411,"Grocery Stores, Supermarkets",GRO,Groceries & Supermarkets
+5499,"Misc. Food Stores, Convenience",GRO,Groceries & Supermarkets
+5462,Bakeries,GRO,Groceries & Supermarkets
+5921,"Package Stores, Beer, Wine, Liquor",GRO,Groceries & Supermarkets
+5812,"Eating Places, Restaurants",DIN,Dining & Bars
+5814,Fast Food Restaurants,DIN,Dining & Bars
+5813,"Bars, Taverns, Nightclubs",DIN,Dining & Bars
+5541,Service Stations,FUE,"Fuel, Parking & Auto"
+5542,Automated Fuel Dispensers,FUE,"Fuel, Parking & Auto"
+7523,Parking Lots & Garages,FUE,"Fuel, Parking & Auto"
+7538,Automotive Service Shops,FUE,"Fuel, Parking & Auto"
+4784,Tolls & Bridge Fees,FUE,"Fuel, Parking & Auto"
+4111,Local Commuter Transport,TRN,Local Transport & Taxi
+4112,Passenger Railways,TRN,Local Transport & Taxi
+4121,Taxicabs & Rideshare,TRN,Local Transport & Taxi
+4511,Airlines & Air Carriers,AIR,Airlines & Travel Agencies
+4722,Travel Agencies & Tour Operators,AIR,Airlines & Travel Agencies
+7011,"Hotels, Motels, Resorts",LOD,Lodging
+7512,Car Rental Agencies,CAR,Car Rental
+7832,Motion Picture Theaters,ENT,Entertainment & Leisure
+7922,Theatrical Producers & Ticket Agencies,ENT,Entertainment & Leisure
+7941,Sports Clubs & Promoters,ENT,Entertainment & Leisure
+7991,Tourist Attractions & Exhibits,ENT,Entertainment & Leisure
+7997,"Membership Clubs, Fitness",ENT,Entertainment & Leisure
+5651,Family Clothing Stores,CLO,Clothing & Accessories
+5661,Shoe Stores,CLO,Clothing & Accessories
+5691,Men's & Women's Clothing,CLO,Clothing & Accessories
+5311,Department Stores,RET,General Retail
+5399,General Merchandise,RET,General Retail
+5942,Book Stores,RET,General Retail
+5945,"Hobby, Toy & Game Shops",RET,General Retail
+5947,"Gift, Card & Novelty Shops",RET,General Retail
+5732,Electronics Stores,ELE,Electronics & Software
+5734,Computer Software Stores,ELE,Electronics & Software
+5815,"Digital Media: Books, Movies, Music",DIG,Digital Goods & Online Services
+5816,Digital Games,DIG,Digital Goods & Online Services
+5818,Large Digital Goods Merchants,DIG,Digital Goods & Online Services
+5964,Direct Marketing: Catalog Merchants,DIG,Digital Goods & Online Services
+5965,Direct Marketing: Combination,DIG,Digital Goods & Online Services
+5969,Direct Marketing: Other,DIG,Digital Goods & Online Services
+5912,Drug Stores & Pharmacies,HLT,Health & Pharmacy
+8011,Doctors,HLT,Health & Pharmacy
+8021,Dentists & Orthodontists,HLT,Health & Pharmacy
+8062,Hospitals,HLT,Health & Pharmacy
+5977,Cosmetic Stores,HLT,Health & Pharmacy
+5200,Home Supply Warehouse Stores,HOM,Home & Garden
+5712,Furniture & Home Furnishings,HOM,Home & Garden
+5251,Hardware Stores,HOM,Home & Garden
+4814,Telecommunication Services,TEL,Telecom & Utilities
+4899,"Cable, Satellite & Streaming",TEL,Telecom & Utilities
+4900,"Utilities: Electric, Gas, Water",TEL,Telecom & Utilities
+7230,Beauty & Barber Shops,SVC,Personal & Business Services
+7298,Health & Beauty Spas,SVC,Personal & Business Services
+7399,Business Services,SVC,Personal & Business Services
+5944,"Jewelry, Watch & Clock Stores",LUX,Luxury & Jewelry
+5621,Women's Ready-to-Wear,LUX,Luxury & Jewelry
+5631,Women's Accessory & Specialty,LUX,Luxury & Jewelry
+5948,Luggage & Leather Goods,LUX,Luxury & Jewelry
+6011,ATM Cash Withdrawal,CSH,Cash & ATM
+6010,Manual Cash Disbursement (Bank Counter),CSH,Cash & ATM
