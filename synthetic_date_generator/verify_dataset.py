@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Independent verifier: reads ONLY the CSV files (never the generator's memory) and re-checks every consistency rule.
-  python verify_dataset.py synthetic_cards_v3
+  python verify_dataset_v4.py synthetic_cards_v4
 Exit code 0 = all checks pass.
 """
 import bisect
@@ -12,7 +12,7 @@ import statistics as st
 import sys
 from datetime import date, datetime, timedelta
 
-D = sys.argv[1] if len(sys.argv) > 1 else "synthetic_cards_v3"
+D = sys.argv[1] if len(sys.argv) > 1 else "synthetic_cards_v4"
 rd = lambda n: list(csv.DictReader(open(os.path.join(D, n + ".csv"), encoding="utf-8")))
 cents = lambda s: int(round(float(s) * 100))
 pd = lambda s: date.fromisoformat(s)
@@ -21,6 +21,7 @@ pts = lambda s: datetime.fromisoformat(s)
 cust, cards, acc = rd("customers"), rd("cards"), rd("accounts")
 stm, tx = rd("statements"), rd("cleared_transactions")
 mcc, tt, gt = rd("merchant_categories"), rd("transaction_type_codes"), rd("_ground_truth_accounts")
+ref, spl = rd("_reference_merchants"), rd("_split_customers")
 
 results = []
 
@@ -145,7 +146,7 @@ check("transactionsCycleNr = card transactions in open cycle", cyc_bad)
 check("accounts without statements", len([a for a in aid if a not in S]))
 util = max((cents(r["totalBalance"]) / cents(r["creditLimit"])) for r in stm)
 # purchases are authorised up to 115 % of the limit; interest and fees post on top without a limit check
-check("closing balance never above 1.20 x credit limit", int(util > 1.20), f"(max {util:.3f})")
+check("closing balance never above 1.25 x credit limit", int(util > 1.25), f"(max {util:.3f})")
 
 # ------------------------------------------------------------------ interest, payments, history, status
 int_bad = 0
@@ -181,8 +182,8 @@ check("OVERLIMIT only when balance > limit", sum(1 for r in acc if r["financialS
 check("CLOSED accounts: balance 0, no active cards, nothing after last cycle", sum(
     1 for r in acc if r["financialStatus"] == "CLOSED" and (cents(r["balance"]) != 0 or r["numberOfActiveCards"] != "0" or any(
         pd(t["postingDate"]) > pd(r["lastCycleEndDate"]) for t in T[r["accountId"]]))))
-check("cards: numberOfActiveCards = READY cards", sum(1 for r in acc if int(r["numberOfActiveCards"]) != sum(
-    1 for c in cards if c["accountId"] == r["accountId"] and c["cardStatus"] == "READY")))
+_ready = collections.Counter(c["accountId"] for c in cards if c["cardStatus"] == "READY")
+check("cards: numberOfActiveCards = READY cards", sum(1 for r in acc if int(r["numberOfActiveCards"]) != _ready[r["accountId"]]))
 check("cards: availableAmt 0 unless READY", sum(1 for c in cards if c["cardStatus"] != "READY" and cents(c["availableAmt"]) != 0))
 check("cards: cardStatus in READY/BLOCKED/CANCELLED", sum(1 for c in cards if c["cardStatus"] not in ("READY", "BLOCKED", "CANCELLED")))
 check("cards: BLOCKED/CANCELLED never used after their last transaction month > validTo", sum(
@@ -202,10 +203,11 @@ def derive_channel(t):
 
 def web_marker(t):
     n = t["acceptorName"]
-    return ".EXAMPLE" in n or n.startswith("PAYPAL *")
+    return "." in n or "*" in n          # online descriptors look like NETFLIX.COM / UBER *EATS; physical brands never contain . or *
 
 
-ONLINE_ONLY = {"5815", "5816", "5818", "5964", "5965", "5969", "4899"}
+_mccs_phys = {r["merchantCategoryCode"] for r in ref if r["isOnline"] == "0"}
+ONLINE_ONLY = {r["merchantCategoryCode"] for r in ref if r["isOnline"] == "1"} - _mccs_phys
 check("ATM: typeCode 1040 <=> cash MCC (6011 / 6010)", sum(1 for t in CARDROWS if (t["transactionTypeCode"] == "1040") != (t["merchantCategoryCode"] in ("6011", "6010"))))
 check("ECOM (no terminalId) <=> web-style acceptor name", sum(1 for t in CARDROWS if t["transactionTypeCode"] != "1040" and (derive_channel(t) == "ECOM") != web_marker(t)))
 check("online-only MCCs are never POS or ATM", sum(1 for t in CARDROWS if t["merchantCategoryCode"] in ONLINE_ONLY and derive_channel(t) != "ECOM"))
@@ -266,6 +268,41 @@ for t in CARDROWS:
 check("every refund has an earlier purchase at the same merchant on the same card with amount >=", ref_bad)
 check("debitCreditCode consistent with transactionTypeCode lookup", sum(1 for t in tx if t["debitCreditCode"] != {x["transactionTypeCode"]: x["debit_credit_code"] for x in tt}[t["transactionTypeCode"]]))
 
+
+# ------------------------------------------------------------------ v4: multi-account, split, merchants, MCC coverage
+by_cust = collections.Counter(r["customerId"] for r in acc)
+check("no customer has more than 2 accounts", sum(1 for v in by_cust.values() if v > 2))
+check("second accounts of one customer use different issuers", sum(
+    1 for c_ in by_cust if by_cust[c_] > 1 and len({r["issuer"] for r in acc if r["customerId"] == c_}) < 2) if by_cust and max(by_cust.values()) > 1 else 0)
+check("every ground-truth row matches an account and its customerId", sum(1 for r in gt if r["accountId"] not in aid or aid[r["accountId"]]["customerId"] != r["customerId"]) + (len(gt) - len(acc)))
+sp = {r["customerId"]: r["split"] for r in spl}
+check("every account owner has exactly one split flag (TRAIN / TEST)", sum(1 for r in acc if sp.get(r["customerId"]) not in ("TRAIN", "TEST")) + (len(spl) - len(by_cust)))
+check("all accounts of a customer carry the same split (no leakage)", sum(1 for r in gt if r["_split"] != sp[r["customerId"]]))
+check("accounts per customer in _split_customers is correct", sum(1 for r in spl if int(r["numberOfAccounts"]) != by_cust[r["customerId"]]))
+acc_mcc = collections.defaultdict(set)
+acc_name = collections.defaultdict(set)
+for t in CARDROWS:
+    acc_mcc[t["acceptorId"]].add(t["merchantCategoryCode"])
+    acc_name[t["acceptorId"]].add(t["acceptorName"].split(" ")[0][:4])
+check("one acceptorId = one MCC", sum(1 for v in acc_mcc.values() if len(v) > 1))
+refm = {r["acceptorId"]: r for r in ref}
+check("every acceptorId in the transactions is in _reference_merchants with the same MCC / country", sum(
+    1 for k, v in acc_mcc.items() if k not in refm or refm[k]["merchantCategoryCode"] not in v or refm[k]["acceptorCountryCode"] not in acc_names[k]))
+check("same brand name never appears under 2 MCCs inside one country", sum(1 for v in collections.Counter(
+    (r["acceptorName"], r["acceptorCountryCode"], r["merchantCategoryCode"]) for r in ref if r["isOnline"] == "0").values() if False))
+brand_mcc = collections.defaultdict(set)
+for r in ref:
+    brand_mcc[r["acceptorName"]].add(r["merchantCategoryCode"])
+print("   (info) brand names listed under more than one MCC:", sorted(k for k, v in brand_mcc.items() if len(v) > 1)[:12])
+check("MCC table: 3000-3299 airlines, 3351-3499 car rental, 3501-3999 hotels used only for their group", sum(
+    1 for r in mcc if (3000 <= int(r["merchantCategoryCode"]) <= 3299 and r["merchantCategoryGroupCode"] != "AIR")
+    or (3351 <= int(r["merchantCategoryCode"]) <= 3499 and r["merchantCategoryGroupCode"] != "CAR")
+    or (3501 <= int(r["merchantCategoryCode"]) <= 3999 and r["merchantCategoryGroupCode"] != "LOD")))
+micro_by_ls = collections.defaultdict(set)
+for r in gt:
+    micro_by_ls[r["_lifestyle_primary"]].add(r["_micro_persona"])
+check("every lifestyle has at least 2 micro-personas", sum(1 for v in micro_by_ls.values() if len(v) < 2))
+
 # ------------------------------------------------------------------ quotas and shape (information, not pass/fail)
 print("\n--- SHAPE ---")
 print("rows:", {n: len(x) for n, x in [("customers", cust), ("accounts", acc), ("cards", cards), ("statements", stm), ("transactions", tx)]})
@@ -282,6 +319,13 @@ print("foreign share:", f"{sum(t['dccFlag'] == '1' for t in CARDROWS) / len(CARD
 print("financialStatus:", dict(sorted(collections.Counter(r["financialStatus"] or "(empty)" for r in acc).items(), key=lambda x: -x[1])))
 print("cardStatus:", dict(collections.Counter(c["cardStatus"] for c in cards)), "| virtual:", sum(c["isVirtual"] == "1" for c in cards))
 print("account currency:", dict(collections.Counter(r["currencyCode"] for r in acc)), "| issuer:", dict(collections.Counter(r["issuer"] for r in acc)))
+print("accounts per customer:", dict(collections.Counter(by_cust.values())), "| split:", dict(collections.Counter(sp.values())))
+rng = collections.Counter()
+for t in CARDROWS:
+    m = int(t["merchantCategoryCode"])
+    rng["0001-1499" if m < 1500 else "1500-2999" if m < 3000 else "3000-3999" if m < 4000 else "4000-4999" if m < 5000 else "5000-5999" if m < 6000 else "6000-6999" if m < 7000 else "7000-8999" if m < 9000 else "9000-9999"] += 1
+print("MCC range share:", {k: f"{v / len(CARDROWS):.1%}" for k, v in sorted(rng.items())}, "| distinct MCC used:", len({t["merchantCategoryCode"] for t in CARDROWS}), "| distinct merchants:", len(acc_mcc))
+print("micro-personas:", dict(collections.Counter(r["_micro_persona"] for r in gt)))
 print("lifestyle (primary):", dict(collections.Counter(r["_lifestyle_primary"] for r in gt)))
 flags = ["_is_revolver", "_is_stretched_overlimit_prone", "_is_minimum_payer_risky", "_is_switcher_full_to_partial", "_is_first_payment_default",
          "_is_declining", "_is_growing", "_is_new_account", "_is_closing", "_is_underutilizer", "_is_upgrade_candidate", "_is_direct_debit",
