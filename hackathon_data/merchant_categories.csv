@@ -1,0 +1,124 @@
+merchantCategoryCode,merchantCategoryName,merchantCategoryGroupCode,merchantCategoryGroupName
+0742,Veterinary Services,SVC,Personal & Business Services
+2741,Misc. Publishing & Printing,SVC,Personal & Business Services
+3000,United Airlines,AIR,"Airlines, Cruises & Travel Agencies"
+3001,American Airlines,AIR,"Airlines, Cruises & Travel Agencies"
+3005,British Airways,AIR,"Airlines, Cruises & Travel Agencies"
+3007,Air France,AIR,"Airlines, Cruises & Travel Agencies"
+3008,Lufthansa,AIR,"Airlines, Cruises & Travel Agencies"
+3010,Royal Dutch Airlines (KLM),AIR,"Airlines, Cruises & Travel Agencies"
+3015,Swiss International Air Lines,AIR,"Airlines, Cruises & Travel Agencies"
+3016,Scandinavian Airline System (SAS),AIR,"Airlines, Cruises & Travel Agencies"
+3026,Emirates Airlines,AIR,"Airlines, Cruises & Travel Agencies"
+3047,Turkish Airlines,AIR,"Airlines, Cruises & Travel Agencies"
+3051,Austrian Airlines,AIR,"Airlines, Cruises & Travel Agencies"
+3058,Delta Air Lines,AIR,"Airlines, Cruises & Travel Agencies"
+3066,Southwest Airlines,AIR,"Airlines, Cruises & Travel Agencies"
+3075,Singapore Airlines,AIR,"Airlines, Cruises & Travel Agencies"
+3077,Thai Airways,AIR,"Airlines, Cruises & Travel Agencies"
+3102,Iberia,AIR,"Airlines, Cruises & Travel Agencies"
+3136,Qatar Airways,AIR,"Airlines, Cruises & Travel Agencies"
+3144,Virgin Atlantic,AIR,"Airlines, Cruises & Travel Agencies"
+3245,EasyJet,AIR,"Airlines, Cruises & Travel Agencies"
+3246,Ryanair,AIR,"Airlines, Cruises & Travel Agencies"
+3355,SIXT Car Rental,CAR,Car Rental
+3357,Hertz,CAR,Car Rental
+3366,Budget Rent-A-Car,CAR,Car Rental
+3381,Europcar,CAR,Car Rental
+3389,Avis Rent-A-Car,CAR,Car Rental
+3502,Best Western Hotels,LOD,Lodging
+3503,Sheraton,LOD,Lodging
+3504,Hilton Hotels,LOD,Lodging
+3509,Marriott,LOD,Lodging
+3512,InterContinental Hotels,LOD,Lodging
+3533,Hotel Ibis,LOD,Lodging
+3543,Four Seasons Hotels,LOD,Lodging
+3640,Hyatt Hotels,LOD,Lodging
+3642,Novotel Hotels,LOD,Lodging
+3649,Radisson Hotels,LOD,Lodging
+3710,The Ritz-Carlton,LOD,Lodging
+4111,Local Commuter Transport,TRN,Local & Regional Transport
+4112,Passenger Railways,TRN,Local & Regional Transport
+4121,Taxicabs & Rideshare,TRN,Local & Regional Transport
+4131,Bus Lines,TRN,Local & Regional Transport
+4411,Steamships & Cruise Lines,AIR,"Airlines, Cruises & Travel Agencies"
+4511,"Airlines, Air Carriers (other)",AIR,"Airlines, Cruises & Travel Agencies"
+4582,"Airports, Flying Fields & Terminals",AIR,"Airlines, Cruises & Travel Agencies"
+4722,Travel Agencies & Tour Operators,AIR,"Airlines, Cruises & Travel Agencies"
+4784,Tolls & Bridge Fees,FUE,"Fuel, Parking & Auto"
+4814,Telecommunication Services,TEL,"Telecom, Streaming & Utilities"
+4899,"Cable, Satellite & Streaming Services",TEL,"Telecom, Streaming & Utilities"
+4900,"Utilities: Electric, Gas, Water",TEL,"Telecom, Streaming & Utilities"
+5200,Home Supply Warehouse Stores,HOM,Home & Garden
+5310,Discount Stores,RET,General Retail
+5311,Department Stores,RET,General Retail
+5399,General Merchandise,RET,General Retail
+5411,"Grocery Stores, Supermarkets",GRO,Groceries & Supermarkets
+5441,"Candy, Nut & Confectionery Stores",GRO,Groceries & Supermarkets
+5462,Bakeries,GRO,Groceries & Supermarkets
+5499,"Misc. Food Stores, Convenience",GRO,Groceries & Supermarkets
+5532,Automotive Tire Stores,FUE,"Fuel, Parking & Auto"
+5541,Service Stations,FUE,"Fuel, Parking & Auto"
+5542,Automated Fuel Dispensers,FUE,"Fuel, Parking & Auto"
+5621,Women's Ready-to-Wear Stores,LUX,Luxury & Jewelry
+5631,Women's Accessory & Specialty Shops,LUX,Luxury & Jewelry
+5651,Family Clothing Stores,CLO,Clothing & Shoes
+5655,Sports & Riding Apparel Stores,CLO,Clothing & Shoes
+5661,Shoe Stores,CLO,Clothing & Shoes
+5691,Men's & Women's Clothing Stores,CLO,Clothing & Shoes
+5712,Furniture & Home Furnishings,HOM,Home & Garden
+5719,Misc. Home Furnishing Specialty,HOM,Home & Garden
+5722,Household Appliance Stores,ELE,Electronics & Appliances
+5732,Electronics Stores,ELE,Electronics & Appliances
+5812,"Eating Places, Restaurants",DIN,"Dining, Bars & Delivery"
+5813,"Bars, Taverns, Nightclubs",DIN,"Dining, Bars & Delivery"
+5814,Fast Food Restaurants,DIN,"Dining, Bars & Delivery"
+5815,"Digital Goods: Media (Books, Movies, Music)",DIG,Digital Goods & Online Shopping
+5816,Digital Goods: Games,DIG,Digital Goods & Online Shopping
+5817,Digital Goods: Applications,DIG,Digital Goods & Online Shopping
+5818,Large Digital Goods Merchants,DIG,Digital Goods & Online Shopping
+5912,Drug Stores & Pharmacies,HLT,"Health, Pharmacy & Beauty Retail"
+5921,"Package Stores, Beer, Wine, Liquor",GRO,Groceries & Supermarkets
+5940,Bicycle Shops,RET,General Retail
+5942,Book Stores,RET,General Retail
+5944,"Jewelry, Watch & Clock Stores",LUX,Luxury & Jewelry
+5945,"Hobby, Toy & Game Shops",RET,General Retail
+5947,"Gift, Card & Novelty Shops",RET,General Retail
+5948,Luggage & Leather Goods Stores,LUX,Luxury & Jewelry
+5964,Direct Marketing: Catalog Merchants,DIG,Digital Goods & Online Shopping
+5965,Direct Marketing: Combination Catalog & Retail,DIG,Digital Goods & Online Shopping
+5968,Direct Marketing: Subscription Merchants,DIG,Digital Goods & Online Shopping
+5969,Direct Marketing: Other,DIG,Digital Goods & Online Shopping
+5977,Cosmetic Stores,HLT,"Health, Pharmacy & Beauty Retail"
+5995,"Pet Shops, Pet Food & Supplies",RET,General Retail
+6010,Manual Cash Disbursement (Bank Counter),CSH,Cash & ATM
+6011,ATM Cash Withdrawal,CSH,Cash & ATM
+6300,"Insurance Sales, Underwriting & Premiums",FIN,Insurance & Financial
+7011,"Hotels, Motels, Resorts",LOD,Lodging
+7230,Beauty & Barber Shops,SVC,Personal & Business Services
+7298,Health & Beauty Spas,SVC,Personal & Business Services
+7399,Business Services (Misc.),SVC,Personal & Business Services
+7512,Car Rental Agencies,CAR,Car Rental
+7523,Parking Lots & Garages,FUE,"Fuel, Parking & Auto"
+7538,Automotive Service Shops,FUE,"Fuel, Parking & Auto"
+7832,Motion Picture Theaters,ENT,"Entertainment, Sport & Leisure"
+7922,Theatrical Producers & Ticket Agencies,ENT,"Entertainment, Sport & Leisure"
+7941,Sports Clubs & Promoters,ENT,"Entertainment, Sport & Leisure"
+7991,Tourist Attractions & Exhibits,ENT,"Entertainment, Sport & Leisure"
+7997,"Membership Clubs, Fitness",ENT,"Entertainment, Sport & Leisure"
+7999,"Recreation Services (Ski, Mountain Railways)",ENT,"Entertainment, Sport & Leisure"
+8011,Doctors,HLT,"Health, Pharmacy & Beauty Retail"
+8021,Dentists & Orthodontists,HLT,"Health, Pharmacy & Beauty Retail"
+8043,"Opticians, Optical Goods & Eyeglasses",HLT,"Health, Pharmacy & Beauty Retail"
+8062,Hospitals,HLT,"Health, Pharmacy & Beauty Retail"
+8211,Elementary & Secondary Schools,EDU,Education & Child Care
+8220,"Colleges, Universities & Professional Schools",EDU,Education & Child Care
+8299,Schools & Educational Services (Misc.),EDU,Education & Child Care
+8351,Child Care Services,EDU,Education & Child Care
+8398,Charitable & Social Service Organizations,GOV,"Government, Charity & Civic"
+8641,"Civic, Social & Fraternal Associations",GOV,"Government, Charity & Civic"
+8675,Automobile Associations,GOV,"Government, Charity & Civic"
+9222,Fines,GOV,"Government, Charity & Civic"
+9311,Tax Payments,GOV,"Government, Charity & Civic"
+9399,Government Services (not elsewhere classified),GOV,"Government, Charity & Civic"
+9402,Postal Services,GOV,"Government, Charity & Civic"
