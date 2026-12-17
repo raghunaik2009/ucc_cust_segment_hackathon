@@ -10,7 +10,7 @@ Checked with `verify_dataset_v4.py` (74 checks, reads only the CSV files).
 | accounts.csv | 6,300 | 5,700 customers have 1 account, 300 (5 %) have 2 (different issuer) |
 | cards.csv | 13,153 | |
 | statements.csv | 63,133 | |
-| cleared_transactions.csv | 1,271,185 | |
+| cleared_transactions.csv [dataset_part*.csv] | 1,271,185 | |
 | merchant_categories.csv | 123 MCCs | 0742 ... 9402; airlines 3000-3299, car rental 3351-3499, hotels 3501-3999 are brand-specific |
 | transaction_type_codes.csv | 30 | |
 
